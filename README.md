@@ -14,7 +14,7 @@ A browser test automation framework in Java, built with Selenium, TestNG, Maven 
 - **Chrome, Firefox and Edge** run headless by default, with drivers set up automatically
 - **Parallel runs** open up to three browsers at once
 - **Environment profiles** switch settings with one option, and environment variables keep passwords out of the code
-- **GitHub Actions** runs the tests in all three browsers on every push
+- **GitHub Actions** runs the tests on every push: Chrome and Firefox on Linux, and Edge on Windows
 
 ## Quick start
 
