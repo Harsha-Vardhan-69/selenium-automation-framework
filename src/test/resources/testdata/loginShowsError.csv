@@ -1,0 +1,5 @@
+username,password,expectedError,screenshotName
+standard_user,wrong_password,Epic sadface: Username and password do not match any user in this service,tc04_wrong_password
+locked_out_user,secret_sauce,"Epic sadface: Sorry, this user has been locked out.",tc04_locked_out
+,secret_sauce,Epic sadface: Username is required,tc04_missing_username
+standard_user,,Epic sadface: Password is required,tc04_missing_password

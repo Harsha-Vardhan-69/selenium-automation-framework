@@ -30,6 +30,13 @@ public final class ShopCheckoutPage {
         return this;
     }
 
+    public ShopCheckoutPage continueExpectingError(String expectedError) {
+        continueToSummary();
+        e.validateOnPage(By.xpath("//*[@data-test='error' and normalize-space()='" + expectedError + "']"),
+                "Customer details with error '" + expectedError + "'");
+        return this;
+    }
+
     public ShopCheckoutPage validateSummary(String productName, String expectedTotal) {
         e.validateOnPage(ShopCartPage.cartItem(productName), "Order summary");
         e.validateOnPage(

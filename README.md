@@ -122,7 +122,7 @@ mvn -q clean test
 
 - Default suite execution:
   - Surefire is configured to run `src/test/resources/testng.xml` by default (see `pom.xml`).
-  - The checked-in suite currently runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, and `TC03_CheckoutTest` by default.
+  - The checked-in suite currently runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, `TC03_CheckoutTest`, `TC04_LoginErrorsTest`, and `TC05_CheckoutErrorsTest` by default.
 
 - To run a specific TestNG suite:
 
