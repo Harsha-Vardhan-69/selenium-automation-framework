@@ -22,9 +22,8 @@ jobs:
           java-version: '21'
           cache: maven
 
-      # The search test depends on live Google and YouTube pages, so it only runs locally.
       - name: Run tests
-        run: mvn --batch-mode --settings .github/maven-settings.xml test -DexcludedGroups=search
+        run: mvn --batch-mode --settings .github/maven-settings.xml test
         env:
           HEADLESS: 'true'
 

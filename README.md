@@ -122,7 +122,7 @@ mvn -q clean test
 
 - Default suite execution:
   - Surefire is configured to run `src/test/resources/testng.xml` by default (see `pom.xml`).
-  - The checked-in suite currently runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, and `TC03_GoogleSearchYoutubeTest` by default.
+  - The checked-in suite currently runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, and `TC03_CheckoutTest` by default.
 
 - To run a specific TestNG suite:
 
@@ -141,7 +141,7 @@ mvn -q clean test
 
 ### Continuous Integration
 
-GitHub Actions runs the tests on every push and saves the HTML report with each run. It skips the `search` group, which depends on live Google and YouTube pages.
+GitHub Actions runs the tests on every push and saves the HTML report with each run.
 
 ### Reports & Screenshots
 
