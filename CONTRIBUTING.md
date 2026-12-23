@@ -20,7 +20,7 @@ Thank you for your interest in contributing! Please follow these guidelines to h
 ## Adding tests and page objects
 
 - Tests: `src/test/java/com/framework/tests/`
-- Locator/page-flow classes: `src/test/java/com/framework/pageLocators/`
+- Page objects: `src/test/java/com/framework/pageLocators/`
 - Shared utilities/config/driver: `src/main/java/com/framework/`
 
 ## Running locally

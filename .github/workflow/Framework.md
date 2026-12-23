@@ -34,7 +34,7 @@ Reuseable_AutomationFramework/
 │   │   └── resources/     # Main resources (log4j2.xml, etc.)
 │   └── test/
 │       ├── java/com/framework/
-│       │   ├── pageLocators/ # Locator and page-flow classes (LoginPage, ShopHomePage, etc.)
+│       │   ├── pageLocators/ # Page objects (LoginPage, ShopHomePage, etc.)
 │       │   ├── tests/        # Thin scenario test classes (BaseTest, TC01_FrameworkBasicTest, etc.)
 │       │   └── utils/        # (Optional) Test-specific utilities
 │       └── resources/        # Test data (CSV, Excel), config, testng.xml
@@ -56,7 +56,7 @@ Reuseable_AutomationFramework/
 ## How to Extend
 
 - Add new scenario tests in `src/test/java/com/framework/tests/` and keep the test bodies thin.
-- Add or update locator classes in `src/test/java/com/framework/pageLocators/`; for multi-page sites, prefer one locator file per page.
+- Add or update page objects in `src/test/java/com/framework/pageLocators/`, one class per page. Keep locators private and give tests methods for each page step.
 - Add new data providers/readers in `src/main/java/com/framework/data/`
 - Update configuration in `src/test/resources/config.properties` or environment-specific files (see below)
 - Add new utilities in `src/main/java/com/framework/utils/`
