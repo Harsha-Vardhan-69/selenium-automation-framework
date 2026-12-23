@@ -2,7 +2,7 @@
 name: "Stabilize Locator Or Wait"
 description: "Fix a Selenium locator, intercepted click, stale element, or timing problem in this framework with the smallest safe change and targeted verification."
 argument-hint: "Describe the failing test, locator, stack trace, screenshot, or wait symptom to stabilize"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skill: locator-wait-stabilization.
 

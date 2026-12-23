@@ -9,7 +9,7 @@ Each open workstream should use the ledger fields below so routing, blocking sta
 ### Open Workstream Template
 
 - [ ] WF-000 Short title
-  - Owner agent: Master Automatin Agent
+  - Owner agent: Master Automation Agent
   - Next agent: Automation Framework Maintainer (Read & Write)
   - Status: triage-ready | in-progress | blocked | ready-for-handoff | ready-for-verification | done
   - Blocked on: user input | artifact path | environment access | none
@@ -23,7 +23,7 @@ No active tracked workstreams are currently listed.
 ## Closed Workstreams
 
 - [x] Coordinator-first workflow cleanup
-  - Owner agent: Master Automatin Agent
+  - Owner agent: Master Automation Agent
   - Next agent: none
   - Status: done
   - Blocked on: none

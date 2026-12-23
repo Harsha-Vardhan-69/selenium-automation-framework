@@ -2,7 +2,7 @@
 name: "Group Manual Regression Into TestNG"
 description: "Turn repeated manual regression steps into focused grouped TestNG scenarios using the repo's existing Selenium framework patterns."
 argument-hint: "Describe the manual regression steps, source document, target area, and whether this should create new tests or refactor existing ones"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skills: step-file-test-authoring, data-driven-test-authoring.
 

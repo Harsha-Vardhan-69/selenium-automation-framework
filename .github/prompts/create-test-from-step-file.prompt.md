@@ -2,7 +2,7 @@
 name: "Create Test From Step File"
 description: "Create or update a Selenium/TestNG test from a txt step file, manual execution notes, or plain-language scenario using the repo's current framework patterns."
 argument-hint: "Describe the step file, scenario, target test class, and whether this is a new test or an update"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skill: step-file-test-authoring.
 

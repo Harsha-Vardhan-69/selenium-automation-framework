@@ -2,7 +2,7 @@
 
 ## Scope
 - This repository is a Selenium WebDriver, Java, TestNG, and Maven web automation framework.
-- For mixed or multi-step requests where routing is unclear, prefer the `Master Automatin Agent` custom agent.
+- For mixed or multi-step requests where routing is unclear, prefer the `Master Automation Agent` custom agent.
 - For framework maintenance work, prefer the `Automation Framework Maintainer (Read & Write)` custom agent.
 - For artifact review or flaky test analysis, prefer the `Test Failure Diagnosis (Read Only)` custom agent.
 - For README, CONTRIBUTING, or agent-workflow docs, prefer the `Project Docs Maintainer (Read & Write)` custom agent.

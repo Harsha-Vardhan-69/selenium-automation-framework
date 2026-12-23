@@ -120,7 +120,7 @@ mvn -q clean test
 
 - Default suite execution:
   - Surefire is configured to run `src/test/resources/testng.xml` by default (see `pom.xml`).
-  - The checked-in suite currently runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FramewokBasicTest`, `TC02_ProductCartJourneyTest`, and `TC03_GoogleSearchYoutubeTest` by default.
+  - The checked-in suite currently runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, and `TC03_GoogleSearchYoutubeTest` by default.
 
 - To run a specific TestNG suite:
 
@@ -153,7 +153,7 @@ mvn -q clean test
 
 ## Agent Workflow
 
-- Use `Master Automatin Agent` as the default visible entry point for mixed, ambiguous, or multi-step workflow requests.
+- Use `Master Automation Agent` as the default visible entry point for mixed, ambiguous, or multi-step workflow requests.
 - Internal specialist routing handles framework code and test implementation through `Automation Framework Maintainer (Read & Write)` when needed.
 - Internal specialist routing handles failing run analysis, logs, screenshots, and report review through `Test Failure Diagnosis (Read Only)` when needed.
 - Internal specialist routing handles README, CONTRIBUTING, and agent workflow documentation updates through `Project Docs Maintainer (Read & Write)` when needed.

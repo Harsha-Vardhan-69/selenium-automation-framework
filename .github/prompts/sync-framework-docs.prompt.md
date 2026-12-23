@@ -2,7 +2,7 @@
 name: "Sync Framework Docs"
 description: "Sync README, CONTRIBUTING, and agent workflow docs with the current Selenium/TestNG framework behavior and customization layout."
 argument-hint: "Describe the section to update, summary of the change, reason, and any points to clarify; freeform context is also fine"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skill: framework-doc-drift-check.
 

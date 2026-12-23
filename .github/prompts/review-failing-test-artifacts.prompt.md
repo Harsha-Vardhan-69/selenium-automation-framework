@@ -1,13 +1,13 @@
 ---
 name: "Review Failing Test Artifacts"
-description: "Review failing Selenium/TestNG test artifacts, logs, reports, screenshots, and surefire output through Master Automatin Agent without editing code by default."
+description: "Review failing Selenium/TestNG test artifacts, logs, reports, screenshots, and surefire output through Master Automation Agent without editing code by default."
 argument-hint: "Describe the failing test, symptom, likely related changes, and any focus area; freeform context is also fine"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 tools: [read, search, execute]
 ---
 Related skill: artifact-triage.
 
-This prompt enters through `Master Automatin Agent` and is expected to route internally to `Test Failure Diagnosis (Read Only)` for read-only triage.
+This prompt enters through `Master Automation Agent` and is expected to route internally to `Test Failure Diagnosis (Read Only)` for read-only triage.
 
 Use .github/workflow/Framework.md as the source of truth and investigate the failing test artifacts before proposing code changes.
 

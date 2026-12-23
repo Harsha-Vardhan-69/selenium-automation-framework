@@ -1,5 +1,5 @@
 ---
-name: "Master Automatin Agent"
+name: "Master Automation Agent"
 description: "Use as the single visible entry agent for mixed, ambiguous, or multi-step Selenium/TestNG workflow requests in this repo; inspect the request, split it into independent parts when needed, route to the right specialist subagents, and merge the outcome."
 tools: [read, search, edit, execute, todo, agent]
 argument-hint: "Describe the overall request, workflow goal, constraints, and whether any parts should stay read-only or run in parallel"

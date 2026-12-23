@@ -4,7 +4,7 @@
     <test name="Scenario Tests">
         <classes>
             <class name="com.framework.tests.TC00_LoginSmokeTest"/>
-            <class name="com.framework.tests.TC01_FramewokBasicTest"/>
+            <class name="com.framework.tests.TC01_FrameworkBasicTest"/>
             <class name="com.framework.tests.TC02_ProductCartJourneyTest"/>
             <class name="com.framework.tests.TC03_GoogleSearchYoutubeTest"/>
         </classes>

@@ -2,7 +2,7 @@
 name: "Verify Specific Test Class"
 description: "Run a named Selenium/TestNG test class or small test subset, review the result, and apply the smallest safe fix when the requested verification exposes a framework issue."
 argument-hint: "Provide the test target, desired verification scope, browser or environment constraints, and what to do if verification fails; freeform context is also fine"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skill: targeted-test-verification.
 

@@ -2,7 +2,7 @@
 name: "Add Website Smoke Coverage"
 description: "Create Selenium/TestNG smoke coverage for a website or small page set, including navigation, screenshots, and minimal reusable locators."
 argument-hint: "Describe the site URL, pages to cover, and whether screenshots or external link checks are required"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skills: website-smoke-coverage, window-tab-navigation.
 

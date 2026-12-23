@@ -2,7 +2,7 @@
 name: "Review Flaky Test"
 description: "Review a flaky Selenium/TestNG test using reports, logs, screenshots, waits, and related framework code before proposing a fix."
 argument-hint: "Describe the flaky test, observed pattern, or artifacts to inspect"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skill: artifact-triage.
 
