@@ -554,15 +554,15 @@ public class ElementUtil {
 
     public void validateOnPage(By locator, String... Page) {
         String pageName = (Page != null && Page.length > 0) ? Page[0] : null;
-        boolean present = isElementPresent(locator);
+        boolean visible = isElementDisplayed(locator);
 
-        if (!present) {
+        if (!visible) {
             String url = currentUrlSafely();
 
             String msg = (pageName != null && !pageName.isBlank())
-                    ? ("Expected page '" + pageName + "' but element was not present. locator=" + locator + " url="
+                    ? ("Expected page '" + pageName + "' but element was not visible. locator=" + locator + " url="
                             + url)
-                    : ("Expected element was not present. locator=" + locator + " url=" + url);
+                    : ("Expected element was not visible. locator=" + locator + " url=" + url);
 
             ExtentReport.logFail(msg);
             try {

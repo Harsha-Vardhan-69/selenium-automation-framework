@@ -92,7 +92,7 @@ mvn -q clean test
 The driver is selected from config key `browser` and `headless`:
 
 - `browser`: `chrome` (default), `edge`
-- `headless`: `true` / `false`
+- `headless`: `true` (default) / `false` to watch the browser, e.g. `mvn test -Dheadless=false`
 
 If `browser` is set to any value outside `chrome` or `edge`, the framework now fails fast during driver initialization with a clear configuration error.
 
