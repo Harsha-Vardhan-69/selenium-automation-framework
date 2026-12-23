@@ -2,173 +2,113 @@
 
 [![Tests](https://github.com/Harsha-Vardhan-69/selenium-automation-framework/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Harsha-Vardhan-69/selenium-automation-framework/actions/workflows/tests.yml)
 
-A Java-based Selenium Test Automation Framework using TestNG, Maven, and ExtentReports.
+A browser test automation framework in Java, built with Selenium, TestNG, Maven and ExtentReports. The sample tests cover sign-in, cart, checkout and error handling on [saucedemo.com](https://www.saucedemo.com), a public practice shop.
+
+![HTML report showing the checkout test with its screenshots and steps](docs/images/report-tests.png)
 
 ## Features
 
-- Selenium WebDriver for browser automation
-- TestNG for test orchestration, grouping, and parallel execution
-- ExtentReports for rich HTML reports and screenshots
-- Page objects that keep locators and page steps out of the tests
-- Data-driven testing with CSV/Excel files
-- Configurable via environment profiles (`config.properties`, `config.uat.properties`, `config.prod.properties`)
-- Secrets management: override config values with environment variables
-- Automatic screenshot and artifact capture on test failure and failed steps
-- Maven for build and dependency management
+- **Page objects** keep locators and page steps out of the tests
+- **Data-driven tests** read their cases from CSV and Excel files
+- **HTML reports** show every step, with screenshots, page source and stack traces for failures
+- **Chrome and Edge** run headless by default, with drivers set up automatically
+- **Environment profiles** switch settings with one option, and environment variables keep passwords out of the code
+- **GitHub Actions** runs the tests on every push
 
-## Project Structure
+## Quick start
 
-``` Structure
-├── .github/
-│   ├── agents/
-│   ├── hooks/
-│   ├── instructions/
-│   └── prompts/
-├── src/
-│   ├── main/
-│   │   ├── java/com/framework/...
-│   │   └── resources/
-│   └── test/
-│       ├── java/com/framework/pageLocators/
-│       ├── java/com/framework/tests/
-│       ├── java/com/framework/utils/
-│       └── resources/
-├── Reports/
-├── logs/
-├── pom.xml
-└── README.md
-```
-
-## Getting Started
-
-### Prerequisites
-
-- Java 21 or above
-- Maven 3.6+
-- Chrome / Edge installed locally
-- Drivers are managed via WebDriverManager; if that fails, the framework falls back to local binaries in `drivers/`
-
-### Setup
-
-1. Clone the repository:
-
- ```sh
- git clone <repo-url>
- cd selenium-automation-framework
- ```
-
-1. Install dependencies:
-
- ```sh
- mvn clean install
- ```
-
-1. Configure your test settings in `src/test/resources/config.properties`.
-
-- To use a specific environment, set the `env` system property or environment variable (e.g., `-Denv=uat` or `ENV=uat`).
-- If no terminal override is provided, the framework falls back to the `env` value in `src/test/resources/config.properties`.
-- Sensitive values (e.g., passwords) can be set as environment variables (e.g., `LOGIN_PASSWORD`).
-
-### Environment profiles (config.*.properties)
-
-- The framework selects the config file based on `env`:
-  - Default: `config.properties`
-  - With env: `config.<env>.properties` (example: `config.uat.properties`)
-- The resolved `url` must be a real URL or hostname. Placeholder values such as `uat` now fail fast during test startup.
-
-Examples:
+You need Java 21 or later, Maven 3.6 or later, and Chrome or Edge.
 
 ```sh
-mvn -q clean test -Denv=uat
+git clone https://github.com/Harsha-Vardhan-69/selenium-automation-framework.git
+cd selenium-automation-framework
+mvn test
 ```
 
-PowerShell:
+Then open `Reports/Run_<timestamp>/Extent Reports/extent-report.html` in your browser.
 
-```powershell
-$env:env = "uat"
-mvn -q clean test
+## What the tests cover
+
+| Test | Checks | Data |
+|---|---|---|
+| `TC00_LoginSmokeTest` | The login page loads | None |
+| `TC01_FrameworkBasicTest` | Signing in opens the shop | Config |
+| `TC02_ProductCartJourneyTest` | Product details, and adding two products to the cart | CSV |
+| `TC03_CheckoutTest` | A full order, including the total and confirmation | Excel |
+| `TC04_LoginErrorsTest` | Errors for a wrong password, a locked-out user and missing login details | CSV |
+| `TC05_CheckoutErrorsTest` | Errors for missing customer details | CSV |
+
+## Running tests
+
+| Goal | Command |
+|---|---|
+| Run everything | `mvn test` |
+| Watch the browser | `mvn test -Dheadless=false` |
+| Use Edge | `mvn test -Dbrowser=edge` |
+| Run one group | `mvn test -Dgroups=smoke` |
+| Use another environment | `mvn test -Denv=prod` |
+| Run another suite file | `mvn test -DsuiteXmlFile=path/to/suite.xml` |
+
+The groups are `smoke`, `login`, `website`, `regression` and `negative`.
+
+## Configuration
+
+Settings are in `src/test/resources/`. `config.properties` holds the defaults, and `config.<env>.properties` overrides them for one environment. The default environment is `uat`.
+
+You can override any setting for one run, in this order of priority:
+
+1. A Maven option, such as `-Dbrowser=edge`
+2. An environment variable in capitals, with dots as underscores, such as `LOGIN_PASSWORD` for `login.password`
+3. The environment's config file
+4. `config.properties`
+
+The checked-in login is the public demo account for saucedemo.com. For a private site, set `LOGIN_USERNAME` and `LOGIN_PASSWORD` as environment variables instead.
+
+If a browser driver can't be downloaded, the framework looks for one in a local `drivers/` folder.
+
+## Reports
+
+Each run gets its own folder, `Reports/Run_<timestamp>/`:
+
+| Folder | Contents |
+|---|---|
+| `Extent Reports/` | The HTML report, which also works offline |
+| `Screenshots/` | Screenshots, grouped by test |
+| `Sources/` | Page source from failures |
+| `Logs/` | The framework log, and stack traces from failures |
+
+GitHub Actions saves the same folder with each run, as `test-report`.
+
+![Report dashboard showing 11 tests passed and none failed](docs/images/report-dashboard.png)
+
+## Project structure
+
+```text
+├── .github/                   # Workflow, and Copilot agents, prompts and skills
+├── docs/images/               # README images
+├── src/main/java/com/framework/
+│   ├── config/                # Loads settings
+│   ├── data/                  # CSV and Excel readers, and data providers
+│   ├── driver/                # Starts and stops the browser
+│   ├── listeners/             # Reports test results and failures
+│   ├── reports/               # HTML report and run folders
+│   └── utils/                 # Browser actions, waits and screenshots
+└── src/test/
+    ├── java/com/framework/
+    │   ├── pageLocators/      # Page objects
+    │   └── tests/             # Tests
+    └── resources/             # Settings, test data and testng.xml
 ```
 
-### Browser + headless selection
+## Adding tests
 
-The driver is selected from config key `browser` and `headless`:
+1. Add or extend a page object in `pageLocators/`.
+2. Add a test class in `tests/` that extends `BaseTest`.
+3. List the class in `src/test/resources/testng.xml`.
 
-- `browser`: `chrome` (default), `edge`
-- `headless`: `true` (default) / `false` to watch the browser, e.g. `mvn test -Dheadless=false`
+To run a test once per CSV row, use the `csv-provider` data provider and name the file after the test method, such as `testdata/loginShowsError.csv`. Add a `case` column to show each row's name in the report.
 
-If `browser` is set to any value outside `chrome` or `edge`, the framework now fails fast during driver initialization with a clear configuration error.
-
-ConfigLoader also supports overriding any config key via environment variables using the uppercased key name:
-
-- `browser` -> `BROWSER`
-- `headless` -> `HEADLESS`
-- `url` -> `URL`
-
-PowerShell examples:
-
-```powershell
-$env:BROWSER = "edge"
-$env:HEADLESS = "true"
-mvn -q clean test
-```
-
-### Running Tests
-
-- To run all tests using Maven:
-
- ```sh
- mvn test
- ```
-
-- Default suite execution:
-  - Surefire is configured to run `src/test/resources/testng.xml` by default (see `pom.xml`).
-  - The checked-in suite currently runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, `TC03_CheckoutTest`, `TC04_LoginErrorsTest`, and `TC05_CheckoutErrorsTest` by default.
-
-- To run a specific TestNG suite:
-
- ```sh
- mvn test -DsuiteXmlFile=src/test/resources/testng.xml
- ```
-
-- To run only a group (e.g., smoke):
-
- ```sh
- mvn test -Dgroups=smoke
- ```
-
-- Default suite execution uses `src/test/resources/testng.xml`.
-- The checked-in TestNG suite is non-parallel by default (`parallel="none"`), while Maven Surefire still uses multiple forks.
-
-### Continuous Integration
-
-GitHub Actions runs the tests on every push and saves the HTML report with each run.
-
-### Reports & Screenshots
-
-- HTML reports: `Reports/Run_<timestamp>/Extent Reports/extent-report.html`
-- Screenshots: `Reports/Run_<timestamp>/Screenshots/<TestCaseName>/`
-- Framework log: `Reports/Run_<timestamp>/Logs/framework.log`
-
-## Customization
-
-- Add new scenario tests in `src/test/java/com/framework/tests/`
-- Add or update page objects in `src/test/java/com/framework/pageLocators/`
-- Update configuration in `src/test/resources/config.properties` or environment-specific files
-- Use TestNG groups for selective test execution
-- Add or update agent workflow assets in `.github/agents/`, `.github/prompts/`, `.github/instructions/`, and `.github/hooks/`
-
-## Agent Workflow
-
-- Use `Master Automation Agent` as the default visible entry point for mixed, ambiguous, or multi-step workflow requests.
-- Internal specialist routing handles framework code and test implementation through `Automation Framework Maintainer (Read & Write)` when needed.
-- Internal specialist routing handles failing run analysis, logs, screenshots, and report review through `Test Failure Diagnosis (Read Only)` when needed.
-- Internal specialist routing handles README, CONTRIBUTING, and agent workflow documentation updates through `Project Docs Maintainer (Read & Write)` when needed.
-- Reusable prompt entry points live under `.github/prompts/`.
-- For larger tracked workstreams, use `.github/workflow/tasks.md` as a handoff ledger and `.github/workflow/changeLog.md` when actionable work completes.
-
-## Contributing
-
-See `CONTRIBUTING.md` for guidelines on contributing to this project.
+See `CONTRIBUTING.md` for the full guidelines, and `.github/workflow/agent-user-guide.md` for the Copilot agents and prompts.
 
 ## License
 
