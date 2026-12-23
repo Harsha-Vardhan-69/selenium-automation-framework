@@ -2,7 +2,7 @@
 name: "Summarize Latest Failure Run"
 description: "Read the latest surefire-reports output and latest Reports/Run_* folder, then produce a concise one-page Selenium/TestNG failure summary without editing code."
 argument-hint: "Optionally provide the failing test name, report folder hint, or any symptom to emphasize in the summary"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 tools: [read, search, execute]
 ---
 Related skill: artifact-triage.

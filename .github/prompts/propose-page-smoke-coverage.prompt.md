@@ -2,7 +2,7 @@
 name: "Propose Page Smoke Coverage"
 description: "Inspect a page or small site area and propose practical Selenium/TestNG smoke-test coverage candidates before implementation."
 argument-hint: "Describe the page URL, feature area, environment, and whether screenshots, forms, links, or multi-tab behavior matter"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skills: website-smoke-coverage, page-flow-pattern-builder, window-tab-navigation.
 

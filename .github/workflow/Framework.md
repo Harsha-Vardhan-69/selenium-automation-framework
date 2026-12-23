@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project is a Java-based Selenium Test Automation Framework using TestNG, Maven, and ExtentReports. It uses shared utilities plus locator/page-flow classes, and the checked-in default suite now runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FramewokBasicTest`, `TC02_ProductCartJourneyTest`, and `TC03_GoogleSearchYoutubeTest`.
+This project is a Java-based Selenium Test Automation Framework using TestNG, Maven, and ExtentReports. It uses shared utilities plus locator/page-flow classes, and the checked-in default suite now runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, and `TC03_GoogleSearchYoutubeTest`.
 
 ## Directory Structure
 
@@ -35,7 +35,7 @@ Reuseable_AutomationFramework/
 │   └── test/
 │       ├── java/com/framework/
 │       │   ├── pageLocators/ # Locator and page-flow classes (Login, SearchFlow, etc.)
-│       │   ├── tests/        # Thin scenario test classes (BaseTest, TC01_FramewokBasicTest, etc.)
+│       │   ├── tests/        # Thin scenario test classes (BaseTest, TC01_FrameworkBasicTest, etc.)
 │       │   └── utils/        # (Optional) Test-specific utilities
 │       └── resources/        # Test data (CSV, Excel), config, testng.xml
 ├── Reports/                # Test execution reports and screenshots
@@ -100,7 +100,7 @@ Reuseable_AutomationFramework/
 
 ## Agent Workflow
 
-- Use the `Master Automatin Agent` custom agent as the single visible entry point for mixed, ambiguous, or multi-step requests.
+- Use the `Master Automation Agent` custom agent as the single visible entry point for mixed, ambiguous, or multi-step requests.
 - Treat the five specialist agents as internal subagents used by the coordinator or by prompt entry points rather than as the main user-visible picker options.
 - Internally, the coordinator routes framework internals and cross-cutting fixes to `Automation Framework Maintainer (Read & Write)`.
 - Internally, the coordinator routes new or changed test work to `Automated Test Author (Read & Write)`.
@@ -121,18 +121,18 @@ Use this matrix to choose the default workflow path before starting work.
 
 | Request type | Public entry | Preferred prompt | Specialist path | Notes |
 | --- | --- | --- | --- | --- |
-| Mixed, ambiguous, or multi-step request spanning diagnosis, edits, review, or docs | `Master Automatin Agent` | no single prompt required | coordinator with `task-ledger-manager`, `verification-impact-mapper` | Use as the visible front door when the request should be split and merged. |
-| Shared utility, driver, listener, reporting, config, or other cross-cutting framework change | `Master Automatin Agent` | `.github/prompts/maintain-framework-component.prompt.md` | `Automation Framework Maintainer (Read & Write)` with `verification-impact-mapper`, `environment-config-checker`, `reporting-context-debugger` | Public entry stays the coordinator; internal route goes to framework maintenance. |
-| Next tracked maintenance item from the ledger | `Master Automatin Agent` | `.github/prompts/work-next-framework-task.prompt.md` | `Automation Framework Maintainer (Read & Write)` with `task-ledger-manager`, `verification-impact-mapper` | Only when `.github/workflow/tasks.md` contains a real open task. |
-| Reconcile tasks.md and changeLog.md after tracked work | `Master Automatin Agent` | `.github/prompts/reconcile-task-ledger-and-change-log.prompt.md` | `Project Docs Maintainer (Read & Write)` with `task-ledger-manager` | Use when completed tracked work may be missing a matching change log entry or the two files have drifted. |
-| New or changed automated test from scenario text, manual notes, or step file | `Master Automatin Agent` | `.github/prompts/create-framework-test.prompt.md` or `.github/prompts/create-test-from-step-file.prompt.md` | `Automated Test Author (Read & Write)` with `step-file-test-authoring`, `data-driven-test-authoring` | Keep the change scoped to tests and the smallest supporting locators or flows. |
-| New page-flow or locator-only structure work | `Master Automatin Agent` | `.github/prompts/create-page-flow.prompt.md` | `Automated Test Author (Read & Write)` with `page-flow-pattern-builder`, `locator-wait-stabilization` | Prefer locator-only classes when the repo pattern calls for it. |
-| Read-only failing run triage from reports, logs, screenshots, or surefire output | `Master Automatin Agent` | `.github/prompts/review-failing-test-artifacts.prompt.md` or `.github/prompts/summarize-latest-failure-run.prompt.md` | `Test Failure Diagnosis (Read Only)` with `artifact-triage` | Start read-only and propose the smallest safe next fix. |
-| Read-only current diff or changed-file review | `Master Automatin Agent` | `.github/prompts/review-framework-changes.prompt.md` | `Code Change Reviewer (Read Only)` with `verification-impact-mapper` | Findings first, then verification gaps or the smallest next fix. |
-| Decide what Maven or TestNG verification should run for a diff | `Master Automatin Agent` | `.github/prompts/map-changes-to-targeted-verification.prompt.md` | `Code Change Reviewer (Read Only)` with `verification-impact-mapper`, `targeted-test-verification` | Use before widening into broad regression runs. |
-| Locator quality review before failures spread | `Master Automatin Agent` | `.github/prompts/review-locator-quality.prompt.md` | `Code Change Reviewer (Read Only)` with `locator-wait-stabilization` | Stay read-only unless the user asks for implementation. |
-| Propose or add website smoke coverage | `Master Automatin Agent` | `.github/prompts/propose-page-smoke-coverage.prompt.md` or `.github/prompts/add-website-smoke-coverage.prompt.md` | `Automated Test Author (Read & Write)` with `website-smoke-coverage`, `window-tab-navigation` | Use proposal mode first when coverage shape is still unclear. |
-| Documentation-only workflow or framework-doc update | `Master Automatin Agent` | `.github/prompts/sync-framework-docs.prompt.md` | `Project Docs Maintainer (Read & Write)` with `framework-doc-drift-check` | Avoid Java, runtime, or suite edits in doc-only work. |
+| Mixed, ambiguous, or multi-step request spanning diagnosis, edits, review, or docs | `Master Automation Agent` | no single prompt required | coordinator with `task-ledger-manager`, `verification-impact-mapper` | Use as the visible front door when the request should be split and merged. |
+| Shared utility, driver, listener, reporting, config, or other cross-cutting framework change | `Master Automation Agent` | `.github/prompts/maintain-framework-component.prompt.md` | `Automation Framework Maintainer (Read & Write)` with `verification-impact-mapper`, `environment-config-checker`, `reporting-context-debugger` | Public entry stays the coordinator; internal route goes to framework maintenance. |
+| Next tracked maintenance item from the ledger | `Master Automation Agent` | `.github/prompts/work-next-framework-task.prompt.md` | `Automation Framework Maintainer (Read & Write)` with `task-ledger-manager`, `verification-impact-mapper` | Only when `.github/workflow/tasks.md` contains a real open task. |
+| Reconcile tasks.md and changeLog.md after tracked work | `Master Automation Agent` | `.github/prompts/reconcile-task-ledger-and-change-log.prompt.md` | `Project Docs Maintainer (Read & Write)` with `task-ledger-manager` | Use when completed tracked work may be missing a matching change log entry or the two files have drifted. |
+| New or changed automated test from scenario text, manual notes, or step file | `Master Automation Agent` | `.github/prompts/create-framework-test.prompt.md` or `.github/prompts/create-test-from-step-file.prompt.md` | `Automated Test Author (Read & Write)` with `step-file-test-authoring`, `data-driven-test-authoring` | Keep the change scoped to tests and the smallest supporting locators or flows. |
+| New page-flow or locator-only structure work | `Master Automation Agent` | `.github/prompts/create-page-flow.prompt.md` | `Automated Test Author (Read & Write)` with `page-flow-pattern-builder`, `locator-wait-stabilization` | Prefer locator-only classes when the repo pattern calls for it. |
+| Read-only failing run triage from reports, logs, screenshots, or surefire output | `Master Automation Agent` | `.github/prompts/review-failing-test-artifacts.prompt.md` or `.github/prompts/summarize-latest-failure-run.prompt.md` | `Test Failure Diagnosis (Read Only)` with `artifact-triage` | Start read-only and propose the smallest safe next fix. |
+| Read-only current diff or changed-file review | `Master Automation Agent` | `.github/prompts/review-framework-changes.prompt.md` | `Code Change Reviewer (Read Only)` with `verification-impact-mapper` | Findings first, then verification gaps or the smallest next fix. |
+| Decide what Maven or TestNG verification should run for a diff | `Master Automation Agent` | `.github/prompts/map-changes-to-targeted-verification.prompt.md` | `Code Change Reviewer (Read Only)` with `verification-impact-mapper`, `targeted-test-verification` | Use before widening into broad regression runs. |
+| Locator quality review before failures spread | `Master Automation Agent` | `.github/prompts/review-locator-quality.prompt.md` | `Code Change Reviewer (Read Only)` with `locator-wait-stabilization` | Stay read-only unless the user asks for implementation. |
+| Propose or add website smoke coverage | `Master Automation Agent` | `.github/prompts/propose-page-smoke-coverage.prompt.md` or `.github/prompts/add-website-smoke-coverage.prompt.md` | `Automated Test Author (Read & Write)` with `website-smoke-coverage`, `window-tab-navigation` | Use proposal mode first when coverage shape is still unclear. |
+| Documentation-only workflow or framework-doc update | `Master Automation Agent` | `.github/prompts/sync-framework-docs.prompt.md` | `Project Docs Maintainer (Read & Write)` with `framework-doc-drift-check` | Avoid Java, runtime, or suite edits in doc-only work. |
 
 ## Verification Policy
 

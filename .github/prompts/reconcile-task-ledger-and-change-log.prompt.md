@@ -1,12 +1,12 @@
 ---
 name: "Reconcile Task Ledger And Change Log"
-description: "Review .github/workflow/tasks.md and .github/workflow/changeLog.md together through Master Automatin Agent and reconcile missing or unclear completion logging."
+description: "Review .github/workflow/tasks.md and .github/workflow/changeLog.md together through Master Automation Agent and reconcile missing or unclear completion logging."
 argument-hint: "Describe the reconciliation scope, specific workstream or date range, whether missing entries should be drafted automatically, and any workflow notes to preserve; freeform context is also fine"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skill: task-ledger-manager.
 
-This prompt enters through `Master Automatin Agent` and is expected to route internally to `Project Docs Maintainer (Read & Write)` for workflow-tracking reconciliation.
+This prompt enters through `Master Automation Agent` and is expected to route internally to `Project Docs Maintainer (Read & Write)` for workflow-tracking reconciliation.
 
 Use .github/workflow/Framework.md as the source of truth and compare .github/workflow/tasks.md with .github/workflow/changeLog.md before making any workflow-doc updates.
 

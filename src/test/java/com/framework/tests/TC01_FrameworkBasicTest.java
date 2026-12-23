@@ -5,7 +5,7 @@ import com.framework.pageLocators.LoginPage;
 import com.framework.pageLocators.ShopHomePage;
 import org.testng.annotations.Test;
 
-public class TC01_FramewokBasicTest extends BaseTest {
+public class TC01_FrameworkBasicTest extends BaseTest {
     @Test(groups = { "smoke", "website" })
     public void frameworkBasicHomePageTest() {
         e.openUrlAndValidate(ConfigLoader.get("login.url", ConfigLoader.getRequiredBaseUrl()),

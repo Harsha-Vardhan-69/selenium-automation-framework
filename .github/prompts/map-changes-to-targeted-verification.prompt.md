@@ -2,7 +2,7 @@
 name: "Map Changes To Targeted Verification"
 description: "Review the current changed files or a user-specified change set and recommend the smallest targeted Maven or TestNG verification for this framework."
 argument-hint: "Describe the changed files, branch diff, or verification goal; include browser or environment constraints if relevant"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 tools: [read, search, execute]
 ---
 Related skills: verification-impact-mapper, targeted-test-verification, environment-config-checker.

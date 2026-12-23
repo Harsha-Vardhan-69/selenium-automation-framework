@@ -2,7 +2,7 @@
 name: "Post-Failure Fix Loop"
 description: "Review a failing Selenium/TestNG run, implement the smallest safe fix, and rerun focused verification in this framework."
 argument-hint: "Describe the failing test, latest report folder, current symptom, or whether the newest failure run should be used"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skills: artifact-triage, targeted-test-verification, locator-wait-stabilization, verification-impact-mapper.
 

@@ -2,7 +2,7 @@
 name: "Add Data-Driven Test"
 description: "Create or extend a Selenium/TestNG test that uses the framework's CSV, Excel, JSON, or provider-based data patterns instead of inline test data."
 argument-hint: "Describe the scenario, data source, target test area, and expected assertions or row behavior; freeform context is also fine"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skill: data-driven-test-authoring.
 

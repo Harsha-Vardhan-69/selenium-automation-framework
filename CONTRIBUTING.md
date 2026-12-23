@@ -48,10 +48,10 @@ Browser support policy:
 
 ## Agent Workflow
 
-- Use `Master Automatin Agent` as the default visible entry point when a request spans more than one workflow phase.
-- Use prompts or direct requests through `Master Automatin Agent`; it routes framework implementation tasks internally to `Automation Framework Maintainer (Read & Write)`.
-- Use prompts or direct requests through `Master Automatin Agent`; it routes log, screenshot, report, or flaky-test review internally to `Test Failure Diagnosis (Read Only)` before editing code.
-- Use prompts or direct requests through `Master Automatin Agent`; it routes documentation-only updates internally to `Project Docs Maintainer (Read & Write)`.
+- Use `Master Automation Agent` as the default visible entry point when a request spans more than one workflow phase.
+- Use prompts or direct requests through `Master Automation Agent`; it routes framework implementation tasks internally to `Automation Framework Maintainer (Read & Write)`.
+- Use prompts or direct requests through `Master Automation Agent`; it routes log, screenshot, report, or flaky-test review internally to `Test Failure Diagnosis (Read Only)` before editing code.
+- Use prompts or direct requests through `Master Automation Agent`; it routes documentation-only updates internally to `Project Docs Maintainer (Read & Write)`.
 - Use prompt files in `.github/prompts/` for repeatable workflows.
 - Treat `.github/workflow/Framework.md` as the source of truth for the customization layout.
 - Treat template-only entries in `.github/workflow/tasks.md` as examples, not active work items.

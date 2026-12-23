@@ -2,12 +2,12 @@
 
 ## 2026-03-30
 
-- Added the first real coordinator-era closed workstream example to `.github/workflow/tasks.md`, showing a completed Master Automatin Agent-led workflow across review, prompt cleanup, validation, and workflow-doc updates, and cleared the matching deferred note from `temp/todo-later.txt`.
+- Added the first real coordinator-era closed workstream example to `.github/workflow/tasks.md`, showing a completed Master Automation Agent-led workflow across review, prompt cleanup, validation, and workflow-doc updates, and cleared the matching deferred note from `temp/todo-later.txt`.
 - Added a dedicated `reconcile-task-ledger-and-change-log` prompt and linked it in the workflow docs as the focused path for reconciling `.github/workflow/tasks.md` with `.github/workflow/changeLog.md` after tracked work completes.
 
 ## 2026-03-27
 
-- Aligned user-facing workflow docs to the coordinator-only model so `Master Automatin Agent` is the public entry point and specialist agents are described only as internal routing paths.
+- Aligned user-facing workflow docs to the coordinator-only model so `Master Automation Agent` is the public entry point and specialist agents are described only as internal routing paths.
 - Updated core workflow prompts to describe coordinator-first routing and added lightweight structured input templates for framework maintenance, failure review, test authoring, and docs while preserving freeform input.
 - Added workflow rules so tracked tasks marked `done` must be checked against `.github/workflow/changeLog.md`, plus a deferred todo note for adding the first real coordinator-era ledger example.
 
@@ -39,4 +39,4 @@
 - Normalized direct navigation URLs through `ConfigLoader` so `ElementUtil` accepts bare hostnames for direct and new-tab navigation, added focused proxy-based utility coverage, and cleared the final remaining framework suggestion.
 - Cleaned the test-side layout by moving framework self-checks into a dedicated test package, replacing the old portfolio tests with thin `e.method()` scenario tests, splitting portfolio locators into one file per page, and validating the updated scenario plus framework-check coverage together.
 - Updated the checked-in TestNG suite to run the thin portfolio scenario tests by default and aligned the README and framework guide with that suite behavior.
-- Introduced a coordinator-first agent workflow with `Master Automatin Agent` as the only visible entry point, converted the specialist agents into hidden internal subagents, routed prompt entry points through the coordinator, and upgraded `tasks.md` into a workflow handoff ledger for cross-agent continuation.
+- Introduced a coordinator-first agent workflow with `Master Automation Agent` as the only visible entry point, converted the specialist agents into hidden internal subagents, routed prompt entry points through the coordinator, and upgraded `tasks.md` into a workflow handoff ledger for cross-agent continuation.

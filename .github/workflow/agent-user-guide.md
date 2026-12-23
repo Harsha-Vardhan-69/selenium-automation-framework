@@ -45,7 +45,7 @@ If you are not sure where to start, these prompts cover the highest-value day-to
 
 ## Visible Entry Agent
 
-### Master Automatin Agent
+### Master Automation Agent
 
 Use this agent for:
 
@@ -178,17 +178,17 @@ Expect this agent to:
 
 | Task | Recommended prompt | Specialist path |
 | --- | --- | --- |
-| Route a mixed or ambiguous workflow request | no specific prompt required | Coordinator only via `Master Automatin Agent` |
-| Reconcile tasks.md and changeLog.md after tracked work | `.github/prompts/reconcile-task-ledger-and-change-log.prompt.md` | `Project Docs Maintainer (Read & Write)` via `Master Automatin Agent` |
-| Summarize the latest failing run | `.github/prompts/summarize-latest-failure-run.prompt.md` | `Test Failure Diagnosis (Read Only)` via `Master Automatin Agent` |
-| Move from a failing run to a smallest verified fix | `.github/prompts/post-failure-fix-loop.prompt.md` | `Automation Framework Maintainer (Read & Write)` via `Master Automatin Agent` |
-| Decide what to verify for the current diff | `.github/prompts/map-changes-to-targeted-verification.prompt.md` | `Code Change Reviewer (Read Only)` via `Master Automatin Agent` |
-| Review locator quality before flakiness spreads | `.github/prompts/review-locator-quality.prompt.md` | `Code Change Reviewer (Read Only)` via `Master Automatin Agent` |
-| Propose smoke coverage for a page or small site area | `.github/prompts/propose-page-smoke-coverage.prompt.md` | `Automated Test Author (Read & Write)` via `Master Automatin Agent` |
-| Convert repeated manual regression into grouped automation | `.github/prompts/group-manual-regression-into-testng.prompt.md` | `Automated Test Author (Read & Write)` via `Master Automatin Agent` |
-| Create a test from step text or a txt file | `.github/prompts/create-test-from-step-file.prompt.md` | `Automated Test Author (Read & Write)` via `Master Automatin Agent` |
-| Run one focused verification command | `.github/prompts/verify-specific-test-class.prompt.md` | `Automation Framework Maintainer (Read & Write)` via `Master Automatin Agent` |
-| Sync docs after workflow or framework changes | `.github/prompts/sync-framework-docs.prompt.md` | `Project Docs Maintainer (Read & Write)` via `Master Automatin Agent` |
+| Route a mixed or ambiguous workflow request | no specific prompt required | Coordinator only via `Master Automation Agent` |
+| Reconcile tasks.md and changeLog.md after tracked work | `.github/prompts/reconcile-task-ledger-and-change-log.prompt.md` | `Project Docs Maintainer (Read & Write)` via `Master Automation Agent` |
+| Summarize the latest failing run | `.github/prompts/summarize-latest-failure-run.prompt.md` | `Test Failure Diagnosis (Read Only)` via `Master Automation Agent` |
+| Move from a failing run to a smallest verified fix | `.github/prompts/post-failure-fix-loop.prompt.md` | `Automation Framework Maintainer (Read & Write)` via `Master Automation Agent` |
+| Decide what to verify for the current diff | `.github/prompts/map-changes-to-targeted-verification.prompt.md` | `Code Change Reviewer (Read Only)` via `Master Automation Agent` |
+| Review locator quality before flakiness spreads | `.github/prompts/review-locator-quality.prompt.md` | `Code Change Reviewer (Read Only)` via `Master Automation Agent` |
+| Propose smoke coverage for a page or small site area | `.github/prompts/propose-page-smoke-coverage.prompt.md` | `Automated Test Author (Read & Write)` via `Master Automation Agent` |
+| Convert repeated manual regression into grouped automation | `.github/prompts/group-manual-regression-into-testng.prompt.md` | `Automated Test Author (Read & Write)` via `Master Automation Agent` |
+| Create a test from step text or a txt file | `.github/prompts/create-test-from-step-file.prompt.md` | `Automated Test Author (Read & Write)` via `Master Automation Agent` |
+| Run one focused verification command | `.github/prompts/verify-specific-test-class.prompt.md` | `Automation Framework Maintainer (Read & Write)` via `Master Automation Agent` |
+| Sync docs after workflow or framework changes | `.github/prompts/sync-framework-docs.prompt.md` | `Project Docs Maintainer (Read & Write)` via `Master Automation Agent` |
 
 ## Skills
 
@@ -246,28 +246,28 @@ Reminds the agent to run targeted verification after Java or suite-related edits
 
 ### For Framework Changes
 
-1. Start with `Master Automatin Agent` or a prompt that routes through it.
+1. Start with `Master Automation Agent` or a prompt that routes through it.
 1. Point to `.github/workflow/tasks.md` if the work is tracked and the file contains real open tasks rather than reference templates.
 1. Let the agent inspect code first.
 1. Expect minimal edits and targeted verification.
 
 ### For Failure Review
 
-1. Use `Master Automatin Agent` or a review prompt that routes through it.
+1. Use `Master Automation Agent` or a review prompt that routes through it.
 2. Provide test names, symptoms, and artifact locations.
 3. Review findings before asking for a fix.
 
 ### For Documentation Updates
 
-1. Use `Master Automatin Agent` or the docs prompt that routes through it.
+1. Use `Master Automation Agent` or the docs prompt that routes through it.
 2. Specify which behavior or workflow changed.
 3. Sync the affected docs.
 
 ## Example Requests
 
-- Use Master Automatin Agent to fix the next task from `.github/workflow/tasks.md`.
+- Use Master Automation Agent to fix the next task from `.github/workflow/tasks.md`.
 - Run the reconcile-task-ledger-and-change-log prompt when tracked work is done and you want to verify `.github/workflow/tasks.md` and `.github/workflow/changeLog.md` stay aligned.
-- Use Master Automatin Agent to decide whether the next request should be diagnosed, implemented, reviewed, or documented first.
+- Use Master Automation Agent to decide whether the next request should be diagnosed, implemented, reviewed, or documented first.
 - Run the create-framework-test prompt to create a new login or checkout test from a plain-text execution script.
 - Run the review-framework-changes prompt to review the current framework diff before merge.
 - Run the map-changes-to-targeted-verification prompt to decide what Maven command should run for the current diff.
@@ -303,11 +303,11 @@ Reminds the agent to run targeted verification after Java or suite-related edits
 
 ## Quick Decision Guide
 
-- Shared framework internals or cross-cutting fixes: use `Master Automatin Agent`; internal route is `Automation Framework Maintainer (Read & Write)`.
-- New or changed tests from scenario steps: use `Master Automatin Agent`; internal route is `Automated Test Author (Read & Write)`.
-- Diagnosis before changes: use `Master Automatin Agent`; internal route is `Test Failure Diagnosis (Read Only)`.
-- Diff or change review without edits: use `Master Automatin Agent`; internal route is `Code Change Reviewer (Read Only)`.
-- Only markdown or workflow docs change: use `Master Automatin Agent`; internal route is `Project Docs Maintainer (Read & Write)`.
+- Shared framework internals or cross-cutting fixes: use `Master Automation Agent`; internal route is `Automation Framework Maintainer (Read & Write)`.
+- New or changed tests from scenario steps: use `Master Automation Agent`; internal route is `Automated Test Author (Read & Write)`.
+- Diagnosis before changes: use `Master Automation Agent`; internal route is `Test Failure Diagnosis (Read Only)`.
+- Diff or change review without edits: use `Master Automation Agent`; internal route is `Code Change Reviewer (Read Only)`.
+- Only markdown or workflow docs change: use `Master Automation Agent`; internal route is `Project Docs Maintainer (Read & Write)`.
 
 ## Maintenance Rule
 

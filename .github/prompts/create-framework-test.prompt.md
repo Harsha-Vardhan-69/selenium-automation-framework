@@ -2,7 +2,7 @@
 name: "Create Framework Test"
 description: "Create or extend a Selenium/TestNG test in this repo using existing framework conventions, data providers, waits, and reporting behavior."
 argument-hint: "Describe the test case, steps, expected outcome, and edge cases to cover; freeform context is also fine"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skills: step-file-test-authoring, data-driven-test-authoring.
 

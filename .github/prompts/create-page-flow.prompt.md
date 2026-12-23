@@ -2,7 +2,7 @@
 name: "Create Page Flow"
 description: "Create or refactor locator and page-flow code for this Selenium/TestNG framework using robust locators and reusable interactions."
 argument-hint: "Describe the page or flow, target elements, intended interaction path, and any stability concerns; freeform context is also fine"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skill: page-flow-pattern-builder.
 

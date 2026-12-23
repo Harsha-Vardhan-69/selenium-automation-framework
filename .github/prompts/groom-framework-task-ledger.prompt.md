@@ -2,7 +2,7 @@
 name: "Groom Framework Task Ledger"
 description: "Review, clarify, reprioritize, or clean up .github/workflow/tasks.md for the Selenium/TestNG framework workflow."
 argument-hint: "Describe how to review or update the task ledger"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skill: task-ledger-manager.
 

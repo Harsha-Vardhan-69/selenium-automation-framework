@@ -1,12 +1,12 @@
 ---
 name: "Work Next Framework Task"
-description: "Run the next tracked Selenium/TestNG framework maintenance task from .github/workflow/tasks.md through Master Automatin Agent, which routes to the maintainer path when needed."
+description: "Run the next tracked Selenium/TestNG framework maintenance task from .github/workflow/tasks.md through Master Automation Agent, which routes to the maintainer path when needed."
 argument-hint: "Optional scope or constraint for the next tracked task"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skill: task-ledger-manager.
 
-This prompt enters through `Master Automatin Agent` and is expected to route internally to `Automation Framework Maintainer (Read & Write)` for implementation.
+This prompt enters through `Master Automation Agent` and is expected to route internally to `Automation Framework Maintainer (Read & Write)` for implementation.
 
 Read .github/workflow/Framework.md and .github/workflow/tasks.md, then complete the next real open ledger item owned by or ready for the maintainer path in the smallest safe scope.
 

@@ -1,12 +1,12 @@
 ---
 name: "Maintain Framework Component"
-description: "Maintain or extend a Selenium/TestNG framework component, test, page object, listener, config, or utility through Master Automatin Agent, which routes to the right specialist path."
+description: "Maintain or extend a Selenium/TestNG framework component, test, page object, listener, config, or utility through Master Automation Agent, which routes to the right specialist path."
 argument-hint: "Describe the issue or improvement, affected components, priority, and any relevant constraints; freeform context is also fine"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 ---
 Related skills: locator-wait-stabilization, reporting-context-debugger, environment-config-checker, targeted-test-verification.
 
-This prompt enters through `Master Automatin Agent` and is expected to route internally to `Automation Framework Maintainer (Read & Write)` for framework implementation.
+This prompt enters through `Master Automation Agent` and is expected to route internally to `Automation Framework Maintainer (Read & Write)` for framework implementation.
 
 Use .github/workflow/Framework.md as the source of truth and complete the requested framework maintenance task.
 

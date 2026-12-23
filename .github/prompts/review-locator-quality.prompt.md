@@ -2,7 +2,7 @@
 name: "Review Locator Quality"
 description: "Review page locators or related UI selectors in this framework and suggest stronger, less flaky alternatives before failures spread."
 argument-hint: "Describe the locator file, page, elements, or current selector concerns to review"
-agent: "Master Automatin Agent"
+agent: "Master Automation Agent"
 tools: [read, search]
 ---
 Related skills: locator-wait-stabilization, page-flow-pattern-builder.
