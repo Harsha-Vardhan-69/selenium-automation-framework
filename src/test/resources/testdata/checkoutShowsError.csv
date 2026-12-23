@@ -1,4 +1,4 @@
-firstName,lastName,postalCode,expectedError,screenshotName
-,User,12345,Error: First Name is required,tc05_missing_first_name
-Test,,12345,Error: Last Name is required,tc05_missing_last_name
-Test,User,,Error: Postal Code is required,tc05_missing_postal_code
+case,firstName,lastName,postalCode,expectedError,screenshotName
+Missing first name,,User,12345,Error: First Name is required,tc05_missing_first_name
+Missing last name,Test,,12345,Error: Last Name is required,tc05_missing_last_name
+Missing postal code,Test,User,,Error: Postal Code is required,tc05_missing_postal_code
