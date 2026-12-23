@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Branches in this repository are already tested on push, so pull requests only run for forks.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # The search test depends on live Google and YouTube pages, so it only runs locally.
+      - name: Run tests
+        run: mvn --batch-mode test -DexcludedGroups=search
+        env:
+          HEADLESS: 'true'
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: Reports/
+          if-no-files-found: ignore

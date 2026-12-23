@@ -1,5 +1,7 @@
 # Selenium Automation Framework
 
+[![Tests](https://github.com/Harsha-Vardhan-69/selenium-automation-framework/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Harsha-Vardhan-69/selenium-automation-framework/actions/workflows/tests.yml)
+
 A Java-based Selenium Test Automation Framework using TestNG, Maven, and ExtentReports.
 
 ## Features
@@ -136,6 +138,10 @@ mvn -q clean test
 
 - Default suite execution uses `src/test/resources/testng.xml`.
 - The checked-in TestNG suite is non-parallel by default (`parallel="none"`), while Maven Surefire still uses multiple forks.
+
+### Continuous Integration
+
+GitHub Actions runs the tests on every push and saves the HTML report with each run. It skips the `search` group, which depends on live Google and YouTube pages.
 
 ### Reports & Screenshots
 
