@@ -9,7 +9,6 @@ permissions:
 
 jobs:
   test:
-    name: ${{ matrix.browser }}
     # Branches in this repository are already tested on push, so pull requests only run for forks.
     if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     runs-on: ubuntu-latest
