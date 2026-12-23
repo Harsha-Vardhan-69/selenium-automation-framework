@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project is a Java-based Selenium Test Automation Framework using TestNG, Maven, and ExtentReports. It uses shared utilities plus locator/page-flow classes, and the checked-in default suite now runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, and `TC03_CheckoutTest`.
+This project is a Java-based Selenium Test Automation Framework using TestNG, Maven, and ExtentReports. It uses shared utilities plus locator/page-flow classes, and the checked-in default suite now runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, `TC03_CheckoutTest`, `TC04_LoginErrorsTest`, and `TC05_CheckoutErrorsTest`.
 
 ## Directory Structure
 

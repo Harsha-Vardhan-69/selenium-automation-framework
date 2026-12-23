@@ -7,6 +7,8 @@
             <class name="com.framework.tests.TC01_FrameworkBasicTest"/>
             <class name="com.framework.tests.TC02_ProductCartJourneyTest"/>
             <class name="com.framework.tests.TC03_CheckoutTest"/>
+            <class name="com.framework.tests.TC04_LoginErrorsTest"/>
+            <class name="com.framework.tests.TC05_CheckoutErrorsTest"/>
         </classes>
     </test>
 </suite>
