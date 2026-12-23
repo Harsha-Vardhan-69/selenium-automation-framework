@@ -86,13 +86,15 @@ Reuseable_AutomationFramework/
 
 ## Browser Support Policy
 
-- Supported browsers are Chrome and Edge.
+- Supported browsers are Chrome, Firefox and Edge.
 - Driver initialization fails fast for unsupported browser values rather than silently routing legacy browser names.
 - WebDriverManager remains the primary provisioning path; local binaries under `drivers/` are a fallback.
 
 ## Parallel Execution
 
-- TestNG suite execution is non-parallel by default, while Maven Surefire is configured with multiple forks.
+- Test classes run in parallel, three at a time. Test methods and data rows inside one class run in order, because they share the `driver` and `e` fields in `BaseTest`.
+- Keep `parallel="classes"` in `testng.xml`; `parallel="methods"` would break those shared fields.
+- Use `-DthreadCount=1` to run one test at a time.
 
 ## TestNG Groups
 
@@ -153,7 +155,7 @@ Verification rules:
 - Prefer `mvn -q -Dtest=ClassName test` or an equivalent narrow command before broader suite runs.
 - Use `.github/prompts/map-changes-to-targeted-verification.prompt.md` when the right verification scope is unclear.
 - Treat `pom.xml`, `src/test/resources/testng.xml`, driver lifecycle classes, listeners, reporting hooks, and shared config loaders as high-risk.
-- If a change affects browser-specific behavior, call out whether Chrome, Edge, or both should be exercised.
+- If a change affects browser-specific behavior, call out which of Chrome, Firefox and Edge should be exercised.
 - If verification cannot be run locally, state exactly what should be run next and why that is the minimum safe coverage.
 
 ## Contribution

@@ -10,10 +10,12 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 
 public class WebDriverFactory {
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
-    private static final List<String> SUPPORTED_BROWSERS = List.of("chrome", "edge");
+    private static final List<String> SUPPORTED_BROWSERS = List.of("chrome", "edge", "firefox");
     // Demo passwords are widely known, so the browser's leaked-password popup would block the page.
     private static final Map<String, Object> PASSWORD_POPUP_PREFS = Map.of(
             "credentials_enable_service", false,
@@ -37,6 +39,8 @@ public class WebDriverFactory {
         switch (browser) {
             case "edge":
                 return createEdge();
+            case "firefox":
+                return createFirefox();
             case "chrome":
             default:
                 return createChrome();
@@ -47,7 +51,7 @@ public class WebDriverFactory {
         boolean headless = isHeadlessConfigured();
         ChromeOptions options = buildChromeOptions(headless);
         try {
-            WebDriverManager.chromedriver().setup();
+            setUpDriver(WebDriverManager.chromedriver());
             return createChromeDriver(options, headless);
         } catch (Throwable t) {
             String driverPath = findLocalDriver("chromedriver");
@@ -63,7 +67,7 @@ public class WebDriverFactory {
         boolean headless = isHeadlessConfigured();
         EdgeOptions options = buildEdgeOptions(headless);
         try {
-            WebDriverManager.edgedriver().setup();
+            setUpDriver(WebDriverManager.edgedriver());
             return createEdgeDriver(options, headless);
         } catch (Throwable t) {
             String driverPath = findLocalDriver("msedgedriver");
@@ -75,6 +79,27 @@ public class WebDriverFactory {
         }
     }
 
+    private static WebDriver createFirefox() {
+        boolean headless = isHeadlessConfigured();
+        FirefoxOptions options = buildFirefoxOptions(headless);
+        try {
+            setUpDriver(WebDriverManager.firefoxdriver());
+            return createFirefoxDriver(options, headless);
+        } catch (Throwable t) {
+            String driverPath = findLocalDriver("geckodriver");
+            if (driverPath != null) {
+                System.setProperty("webdriver.gecko.driver", driverPath);
+                return createFirefoxDriver(options, headless);
+            }
+            throw new RuntimeException("Failed to initialize FirefoxDriver", t);
+        }
+    }
+
+    // One at a time, so parallel tests don't download the same driver together.
+    private static synchronized void setUpDriver(WebDriverManager manager) {
+        manager.setup();
+    }
+
     static String normalizeBrowserName(String browser) {
         String normalized = browser == null ? "chrome" : browser.trim().toLowerCase();
         if (normalized.isEmpty()) {
@@ -84,7 +109,7 @@ public class WebDriverFactory {
             return normalized;
         }
         throw new IllegalStateException("Unsupported browser '" + browser
-                + "'. Supported browsers: chrome, edge.");
+                + "'. Supported browsers: " + String.join(", ", SUPPORTED_BROWSERS) + ".");
     }
 
     static ChromeOptions buildChromeOptions(boolean headless) {
@@ -105,6 +130,14 @@ public class WebDriverFactory {
         return options;
     }
 
+    static FirefoxOptions buildFirefoxOptions(boolean headless) {
+        FirefoxOptions options = new FirefoxOptions();
+        if (headless) {
+            options.addArguments("-headless");
+        }
+        return options;
+    }
+
     private static boolean isHeadlessConfigured() {
         return Boolean.parseBoolean(ConfigLoader.get("headless", "false"));
     }
@@ -117,6 +150,12 @@ public class WebDriverFactory {
 
     private static WebDriver createEdgeDriver(EdgeOptions options, boolean headless) {
         WebDriver drv = new EdgeDriver(options);
+        maximizeIfSupported(drv, headless);
+        return drv;
+    }
+
+    private static WebDriver createFirefoxDriver(FirefoxOptions options, boolean headless) {
+        WebDriver drv = new FirefoxDriver(options);
         maximizeIfSupported(drv, headless);
         return drv;
     }

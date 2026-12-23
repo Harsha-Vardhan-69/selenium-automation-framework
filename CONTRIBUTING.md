@@ -35,14 +35,14 @@ mvn -q clean test -Denv=uat
 PowerShell (override config keys via env vars):
 
 ```powershell
-$env:BROWSER = "chrome"   # or edge
+$env:BROWSER = "chrome"   # or firefox, edge
 $env:HEADLESS = "false"
 mvn -q clean test
 ```
 
 Browser support policy:
 
-- Supported browsers are `chrome` and `edge`.
+- Supported browsers are `chrome`, `firefox` and `edge`.
 - Legacy Internet Explorer paths are not maintained in this framework.
 - If WebDriverManager cannot provision a driver, fallback local binaries in `drivers/` still use the same browser options, including headless mode.
 

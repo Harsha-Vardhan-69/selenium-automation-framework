@@ -11,13 +11,14 @@ A browser test automation framework in Java, built with Selenium, TestNG, Maven 
 - **Page objects** keep locators and page steps out of the tests
 - **Data-driven tests** read their cases from CSV and Excel files
 - **HTML reports** show every step, with screenshots, page source and stack traces for failures
-- **Chrome and Edge** run headless by default, with drivers set up automatically
+- **Chrome, Firefox and Edge** run headless by default, with drivers set up automatically
+- **Parallel runs** open up to three browsers at once
 - **Environment profiles** switch settings with one option, and environment variables keep passwords out of the code
-- **GitHub Actions** runs the tests on every push
+- **GitHub Actions** runs the tests in all three browsers on every push
 
 ## Quick start
 
-You need Java 21 or later, Maven 3.6 or later, and Chrome or Edge.
+You need Java 21 or later, Maven 3.6 or later, and Chrome, Firefox or Edge.
 
 ```sh
 git clone https://github.com/Harsha-Vardhan-69/selenium-automation-framework.git
@@ -47,12 +48,13 @@ Unit tests for the settings and the CSV and Excel readers run first, so simple m
 | Run everything | `mvn test` |
 | Run only the unit tests, without a browser | `mvn process-test-classes` |
 | Watch the browser | `mvn test -Dheadless=false` |
-| Use Edge | `mvn test -Dbrowser=edge` |
+| Use another browser | `mvn test -Dbrowser=firefox` or `mvn test -Dbrowser=edge` |
+| Run one test at a time | `mvn test -DthreadCount=1` |
 | Run one group | `mvn test -Dgroups=smoke` |
 | Use another environment | `mvn test -Denv=prod` |
 | Run another suite file | `mvn test -DsuiteXmlFile=path/to/suite.xml` |
 
-The groups are `smoke`, `login`, `website`, `regression` and `negative`.
+Test classes run in parallel, and the cases inside one class run in order. The groups are `smoke`, `login`, `website`, `regression` and `negative`.
 
 ## Configuration
 
@@ -80,7 +82,7 @@ Each run gets its own folder, `Reports/Run_<timestamp>/`:
 | `Sources/` | Page source from failures |
 | `Logs/` | The framework log, and stack traces from failures |
 
-GitHub Actions saves the same folder with each run, as `test-report`.
+GitHub Actions saves the same folder for each browser, such as `test-report-chrome`.
 
 ![Report dashboard showing 11 tests passed and none failed](docs/images/report-dashboard.png)
 

@@ -110,9 +110,6 @@
                     <suiteXmlFiles>
                         <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
                     </suiteXmlFiles>
-                    <forkCount>3</forkCount>
-                    <reuseForks>true</reuseForks>
-                    <threadCount>1</threadCount>
                 </configuration>
                 <executions>
                     <!-- Runs before the browser tests, so simple mistakes fail within seconds. -->
