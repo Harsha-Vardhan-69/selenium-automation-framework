@@ -9,7 +9,7 @@ A Java-based Selenium Test Automation Framework using TestNG, Maven, and ExtentR
 - Selenium WebDriver for browser automation
 - TestNG for test orchestration, grouping, and parallel execution
 - ExtentReports for rich HTML reports and screenshots
-- Reusable locator and page-flow structure with worked examples
+- Page objects that keep locators and page steps out of the tests
 - Data-driven testing with CSV/Excel files
 - Configurable via environment profiles (`config.properties`, `config.uat.properties`, `config.prod.properties`)
 - Secrets management: override config values with environment variables
@@ -152,7 +152,7 @@ GitHub Actions runs the tests on every push and saves the HTML report with each 
 ## Customization
 
 - Add new scenario tests in `src/test/java/com/framework/tests/`
-- Add or update page-specific locator files in `src/test/java/com/framework/pageLocators/`
+- Add or update page objects in `src/test/java/com/framework/pageLocators/`
 - Update configuration in `src/test/resources/config.properties` or environment-specific files
 - Use TestNG groups for selective test execution
 - Add or update agent workflow assets in `.github/agents/`, `.github/prompts/`, `.github/instructions/`, and `.github/hooks/`
