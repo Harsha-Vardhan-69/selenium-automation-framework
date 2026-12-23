@@ -1,5 +1,7 @@
 # Selenium Automation Framework
 
+[![Tests](https://github.com/Harsha-Vardhan-69/selenium-automation-framework/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Harsha-Vardhan-69/selenium-automation-framework/actions/workflows/tests.yml)
+
 A Java-based Selenium Test Automation Framework using TestNG, Maven, and ExtentReports.
 
 ## Features
@@ -120,7 +122,7 @@ mvn -q clean test
 
 - Default suite execution:
   - Surefire is configured to run `src/test/resources/testng.xml` by default (see `pom.xml`).
-  - The checked-in suite currently runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, and `TC03_GoogleSearchYoutubeTest` by default.
+  - The checked-in suite currently runs the thin scenario tests `TC00_LoginSmokeTest`, `TC01_FrameworkBasicTest`, `TC02_ProductCartJourneyTest`, and `TC03_CheckoutTest` by default.
 
 - To run a specific TestNG suite:
 
@@ -136,6 +138,10 @@ mvn -q clean test
 
 - Default suite execution uses `src/test/resources/testng.xml`.
 - The checked-in TestNG suite is non-parallel by default (`parallel="none"`), while Maven Surefire still uses multiple forks.
+
+### Continuous Integration
+
+GitHub Actions runs the tests on every push and saves the HTML report with each run.
 
 ### Reports & Screenshots
 

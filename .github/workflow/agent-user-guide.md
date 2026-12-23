@@ -289,7 +289,7 @@ Reminds the agent to run targeted verification after Java or suite-related edits
 ### Review Locator Quality
 
 - Run the review-locator-quality prompt for the shop website locator files and flag the selectors most likely to become flaky.
-- Run the review-locator-quality prompt for `SearchFlowPage` and suggest stronger alternatives for text-based or position-based selectors.
+- Run the review-locator-quality prompt for `ShopCheckoutPage` and suggest stronger alternatives for text-based or position-based selectors.
 
 ### Propose Page Smoke Coverage
 
