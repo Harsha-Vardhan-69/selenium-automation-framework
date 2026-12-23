@@ -373,8 +373,8 @@ public class ElementUtil {
 
     public boolean isElementDisplayed(By locator) {
         try {
-            WebElement element = waitUtil.waitForElementToBeVisible(locator);
-            return element.isDisplayed();
+            waitUtil.waitForElementToBeVisible(locator);
+            return true;
         } catch (Exception e) {
             ExtentReport.logInfo(locator.toString() + "Element is not displayed");
             return false;

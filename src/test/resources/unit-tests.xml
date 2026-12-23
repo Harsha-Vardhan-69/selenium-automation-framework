@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Unit Tests">
+    <test name="Unit Tests">
+        <classes>
+            <class name="com.framework.config.ConfigLoaderTest"/>
+            <class name="com.framework.data.CsvDataReaderTest"/>
+            <class name="com.framework.data.ExcelDataReaderTest"/>
+            <class name="com.framework.data.TestDataProvidersTest"/>
+            <class name="com.framework.driver.WebDriverFactoryTest"/>
+            <class name="com.framework.utils.ElementUtilTest"/>
+        </classes>
+    </test>
+</suite>

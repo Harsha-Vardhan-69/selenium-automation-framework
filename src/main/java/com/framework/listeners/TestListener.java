@@ -15,6 +15,7 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Map;
 
 /**
  * Enhanced TestListener: Attach logs, screenshots, and page sources for all
@@ -72,6 +73,18 @@ public class TestListener implements ITestListener {
         return screenshotPath;
     }
 
+    /**
+     * Data rows with a "case" column show that name in the report, so repeated runs of one test can be told apart.
+     */
+    private static String caseSuffix(Object[] parameters) {
+        for (Object parameter : parameters) {
+            if (parameter instanceof Map<?, ?> row && row.get("case") instanceof String name && !name.isBlank()) {
+                return " - " + name;
+            }
+        }
+        return "";
+    }
+
     public void onTestStart(ITestResult result) {
         clearPerTestContext();
         try {
@@ -82,7 +95,7 @@ public class TestListener implements ITestListener {
             String screenshotFolder = (testCaseFolder + "_" + methodName).replaceAll("[^a-zA-Z0-9_.-]", "_");
             ReportContext.setCurrentTestFolder(screenshotFolder);
 
-            ExtentReport.createTest(classSimpleName + ":" + methodName);
+            ExtentReport.createTest(classSimpleName + ":" + methodName + caseSuffix(result.getParameters()));
             ExtentReport.logInfo("Test started: " + classSimpleName + ":" + methodName);
             LOGGER.info("Test started: {}:{}", classSimpleName, methodName);
         } catch (RuntimeException e) {

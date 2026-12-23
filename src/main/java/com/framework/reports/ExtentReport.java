@@ -4,6 +4,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+import com.framework.config.ConfigLoader;
 import com.framework.utils.ScreenshotUtil;
 import java.nio.file.Path;
 import org.apache.logging.log4j.LogManager;
@@ -101,8 +102,13 @@ public final class ExtentReport {
                     ReportContext.getExtentDirectory().resolve("extent-report.html").toString());
             reporter.config().setDocumentTitle("Selenium Automation Framework");
             reporter.config().setReportName("Test Run Report");
+            // Keep styles next to the report, so it also displays without internet access.
+            reporter.config().setOfflineMode(true);
             extent = new ExtentReports();
             extent.attachReporter(reporter);
+            extent.setSystemInfo("URL", ConfigLoader.getRequiredBaseUrl());
+            extent.setSystemInfo("Browser", ConfigLoader.get("browser", "chrome"));
+            extent.setSystemInfo("Headless", ConfigLoader.get("headless", "false"));
         }
         return extent;
     }
