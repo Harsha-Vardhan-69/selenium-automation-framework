@@ -38,11 +38,14 @@ Then open `Reports/Run_<timestamp>/Extent Reports/extent-report.html` in your br
 | `TC04_LoginErrorsTest` | Errors for a wrong password, a locked-out user and missing login details | CSV |
 | `TC05_CheckoutErrorsTest` | Errors for missing customer details | CSV |
 
+Unit tests for the settings and the CSV and Excel readers run first, so simple mistakes fail before a browser opens.
+
 ## Running tests
 
 | Goal | Command |
 |---|---|
 | Run everything | `mvn test` |
+| Run only the unit tests, without a browser | `mvn process-test-classes` |
 | Watch the browser | `mvn test -Dheadless=false` |
 | Use Edge | `mvn test -Dbrowser=edge` |
 | Run one group | `mvn test -Dgroups=smoke` |
@@ -95,9 +98,10 @@ GitHub Actions saves the same folder with each run, as `test-report`.
 │   └── utils/                 # Browser actions, waits and screenshots
 └── src/test/
     ├── java/com/framework/
+    │   ├── config/, data/     # Unit tests
     │   ├── pageLocators/      # Page objects
-    │   └── tests/             # Tests
-    └── resources/             # Settings, test data and testng.xml
+    │   └── tests/             # Browser tests
+    └── resources/             # Settings, test data and suite files
 ```
 
 ## Adding tests

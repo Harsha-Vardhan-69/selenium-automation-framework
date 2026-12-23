@@ -114,6 +114,22 @@
                     <reuseForks>true</reuseForks>
                     <threadCount>1</threadCount>
                 </configuration>
+                <executions>
+                    <!-- Runs before the browser tests, so simple mistakes fail within seconds. -->
+                    <execution>
+                        <id>unit-tests</id>
+                        <phase>process-test-classes</phase>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                        <configuration>
+                            <suiteXmlFiles combine.self="override">
+                                <suiteXmlFile>src/test/resources/unit-tests.xml</suiteXmlFile>
+                            </suiteXmlFiles>
+                            <reportsDirectory>${project.build.directory}/unit-test-reports</reportsDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
