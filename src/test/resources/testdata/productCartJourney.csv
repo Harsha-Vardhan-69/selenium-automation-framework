@@ -1,0 +1,3 @@
+productName,expectedPath,expectedPrice,screenshotName
+Sauce Labs Backpack,inventory-item.html?id=4,$29.99,tc02_backpack
+Sauce Labs Bike Light,inventory-item.html?id=0,$9.99,tc02_bike_light
