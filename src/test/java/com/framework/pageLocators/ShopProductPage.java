@@ -17,9 +17,10 @@ public final class ShopProductPage {
     }
 
     public ShopProductPage validateLoaded() {
+        // Check the button first, because the shop home page also shows the product name.
+        e.validateOnPage(backToProductsButton, productName);
         e.validateOnPage(By.xpath("//*[@data-test='inventory-item-name' and normalize-space()='" + productName + "']"),
                 productName);
-        e.validateOnPage(backToProductsButton, productName);
         return this;
     }
 
